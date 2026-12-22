@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <title>Dorina lapja – Dor Pedi</title>
 <meta name="theme-color" content="#0E4650">
-<link rel="icon" href="kepek/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stilus.css">
-<link rel="stylesheet" href="dorina.css">
+<link rel="icon" href="kepek/logo.svg?v=a489b69ac8" type="image/svg+xml">
+<link rel="stylesheet" href="stilus.css?v=5478bc54b6">
+<link rel="stylesheet" href="dorina.css?v=dceb1609ef">
 </head>
 <body>
 <a class="atugro" href="#het">Ugrás a hétre</a>
@@ -17,7 +17,7 @@
 <header class="fejlec">
   <div class="belso">
     <span class="marka">
-      <img src="kepek/logo.svg" alt="" width="48" height="48">
+      <img src="kepek/logo.svg?v=a489b69ac8" alt="" width="48" height="48">
       <span class="marka-nev"><b>DOR PEDI</b><small>GYÓGYÁSZATI PEDIKŰR</small></span>
       <span class="marka-alcim">Dorina lapja</span>
     </span>
@@ -79,8 +79,22 @@
 
 <div class="uzenet" id="uzenet" role="status" aria-live="polite" hidden></div>
 
-<script src="js/kozos.js"></script>
-<script src="js/adat-bemutato.js"></script>
-<script src="js/dorina.js"></script>
+<script>
+/* Vészfék: ha egy programfájl hibára fut (pl. régi példány a böngésző gyorsítótárában), ne maradjon
+   üres a lap, hanem ajánljuk fel az újratöltést. Az oldalba ágyazva: mindig a HTML-lel együtt frissül. */
+(function () {
+  var mutat = function () {
+    var d = document.getElementById('napok');
+    if (!d || d.getAttribute('data-kesz')) return;
+    d.innerHTML = '<div class="kartya"><b>Az oldal közben frissült.</b><br>Kérlek, töltsd újra: ' +
+      '<button type="button" class="gomb fo" onclick="location.reload()">Újratöltöm</button></div>';
+  };
+  window.addEventListener('error', mutat);
+  setTimeout(mutat, 15000);
+})();
+</script>
+<script src="js/kozos.js?v=ad7b68f801"></script>
+<script src="js/adat-bemutato.js?v=6607cbd575"></script>
+<script src="js/dorina.js?v=84e7611091"></script>
 </body>
 </html>

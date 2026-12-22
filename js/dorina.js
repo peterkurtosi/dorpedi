@@ -61,6 +61,7 @@
 </article>`);
     }
     $('#napok').innerHTML = napok.join('');
+    $('#napok').dataset.kesz = '1';   // a vészfék (dorina.html) ebből tudja, hogy rendben betöltött
 
     // levelek (bemutató)
     if (Adat.levelek && $('#levelek')) {

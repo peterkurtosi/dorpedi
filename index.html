@@ -8,8 +8,8 @@
 <title>Dor Pedi – gyógyászati pedikűr, Hatvan · időpontfoglalás</title>
 <meta name="description" content="Gyógyászati pedikűr Hatvanban. Foglaljon időpontot néhány koppintással.">
 <meta name="theme-color" content="#0E4650">
-<link rel="icon" href="kepek/logo.svg" type="image/svg+xml">
-<link rel="stylesheet" href="stilus.css">
+<link rel="icon" href="kepek/logo.svg?v=a489b69ac8" type="image/svg+xml">
+<link rel="stylesheet" href="stilus.css?v=5478bc54b6">
 </head>
 <body>
 <a class="atugro" href="#idopontok">Ugrás az időpontfoglaláshoz</a>
@@ -17,7 +17,7 @@
 <header class="fejlec">
   <div class="belso">
     <a class="marka" href="#teteje" aria-label="Dor Pedi – gyógyászati pedikűr, kezdőlap">
-      <img src="kepek/logo.svg" alt="" width="48" height="48">
+      <img src="kepek/logo.svg?v=a489b69ac8" alt="" width="48" height="48">
       <span class="marka-nev"><b>DOR PEDI</b><small>GYÓGYÁSZATI PEDIKŰR</small></span>
       <span class="marka-alcim">Hatvan</span>
     </a>
@@ -54,7 +54,7 @@
       <figure class="foto">
         <div class="foto-keret">
           <span class="pont" aria-hidden="true"></span>
-          <img src="kepek/dorina-munka-kozben.jpg" width="636" height="587" alt="Rőczeyné Zólyomi Dorina kezelés közben a rendelőben">
+          <img src="kepek/dorina-munka-kozben.jpg?v=9b34580303" width="636" height="587" alt="Rőczeyné Zólyomi Dorina kezelés közben a rendelőben">
         </div>
         <figcaption class="nevkartya"><b>Rőczeyné Zólyomi Dorina</b><span>speciális lábápoló</span></figcaption>
       </figure>
@@ -266,8 +266,23 @@
 
 <div class="uzenet" id="uzenet" role="status" aria-live="polite" hidden></div>
 
-<script src="js/kozos.js"></script>
-<script src="js/adat-bemutato.js"></script>
-<script src="js/vendeg.js"></script>
+<script>
+/* Vészfék: ha egy programfájl hibára fut (pl. régi példány a böngésző gyorsítótárában), a
+   "betöltés…" ne ragadjon be, hanem ajánljuk fel az újratöltést. Szándékosan az oldalba ágyazva:
+   mindig a HTML-lel együtt frissül. A sikeres első rajzolás data-kesz jelet tesz a #napok-ra. */
+(function () {
+  var mutat = function () {
+    var d = document.getElementById('napok');
+    if (!d || d.getAttribute('data-kesz')) return;
+    d.innerHTML = '<div class="ures"><b>Az oldal közben frissült.</b><br>Kérjük, töltse újra: ' +
+      '<button type="button" class="gomb fo" onclick="location.reload()">Újratöltöm</button></div>';
+  };
+  window.addEventListener('error', mutat);
+  setTimeout(mutat, 15000);
+})();
+</script>
+<script src="js/kozos.js?v=ad7b68f801"></script>
+<script src="js/adat-bemutato.js?v=6607cbd575"></script>
+<script src="js/vendeg.js?v=d61627f953"></script>
 </body>
 </html>

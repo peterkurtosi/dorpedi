@@ -93,6 +93,7 @@
   </div>
   <div class="idopont-panel" id="idopont-panel" aria-live="polite">${panel}</div>
 </div>`;
+    $('#napok').dataset.kesz = '1';   // a vészfék (index.html) ebből tudja, hogy rendben betöltött
   }
 
   $('#napok').addEventListener('click', async e => {
