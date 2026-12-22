@@ -146,7 +146,7 @@ p { margin: 0 0 1em; }
 .minta-cimke { display: inline-block; font: 600 .68rem var(--sans); letter-spacing: .12em; text-transform: uppercase; color: var(--korall-szoveg); border: 1px solid var(--korall-szoveg); border-radius: 999px; padding: .1rem .55rem; vertical-align: middle; margin-left: .4rem; }
 
 /* --- foglaló: asztali gépen kártya + kísérő sáv, telefonon csak a kártya --- */
-.foglalo-racs { display: grid; grid-template-columns: minmax(0, 1fr) 19rem; gap: clamp(1.2rem, 3vw, 2.2rem); align-items: start; }
+.foglalo-racs { display: grid; grid-template-columns: minmax(0, 1fr) 16.5rem; gap: clamp(1.2rem, 3vw, 2.2rem); align-items: start; }
 .foglalo-oldal { position: sticky; top: 1.2rem; display: grid; gap: 1rem; }
 .oldal-doboz { background: var(--lap); border: 1px solid var(--vonal); border-radius: var(--kerek); padding: 1.1rem 1.2rem; }
 .oldal-doboz.halk { background: transparent; }
@@ -171,6 +171,54 @@ p { margin: 0 0 1em; }
 .lepesek li[aria-current="step"] b { background: var(--petrol); color: var(--gomb-szoveg); }
 .lepesek li.kesz b::before { content: "✓"; }
 .lepesek li.kesz b span { display: none; }
+
+/* --- havi naptár (vendég, 1. lépés): kiemelt nap = van szabad időpont; a többi halvány, nem nyomható --- */
+.lepes-sugo { color: var(--halvany); margin-bottom: 1rem; }
+.naptar-racs { display: grid; gap: 1.4rem; }
+.naptar { width: 100%; max-width: 26rem; }
+.naptar-fej { display: flex; align-items: center; justify-content: space-between; gap: .6rem; margin-bottom: .7rem; }
+/* a hónapcím mindig egy sorban: keskeny kijelzőn a képernyőszélességhez igazodik */
+.naptar-fej h3 { margin: 0; font-size: min(1.1rem, 5.2vw); white-space: nowrap; text-align: center; flex: 1; min-width: 0; }
+.naptar-fej button {
+  flex: none; width: min(3rem, 12vw); height: min(3rem, 12vw); border-radius: 50%; border: 2px solid var(--petrol);
+  background: var(--lap); color: var(--petrol); font-size: 1rem; cursor: pointer;
+}
+.naptar-fej button:hover { background: var(--turkiz-halvany); }
+.naptar-fej button:disabled { opacity: .3; cursor: default; background: transparent; }
+.het-napjai, .naptar-napok { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .3rem; }
+.het-napjai span { text-align: center; font: 700 .7rem var(--sans); color: var(--halvany); text-transform: uppercase; letter-spacing: .04em; padding-bottom: .25rem; }
+.nap-cella {
+  aspect-ratio: 1 / 1; border-radius: 12px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  font: 500 min(1rem, 4.8vw)/1 var(--sans); color: var(--halvany); opacity: .5; border: 1px solid transparent; background: none; padding: 0;
+  font-variant-numeric: tabular-nums; position: relative;
+}
+.nap-cella > span[aria-hidden] { display: flex; flex-direction: column; align-items: center; }
+.nap-cella small { font-size: min(.55rem, 2.6vw); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; margin-top: .15rem; }
+.nap-cella.van { opacity: 1; background: var(--turkiz-halvany); border: 2px solid var(--petrol); color: var(--petrol); font-weight: 800; cursor: pointer; }
+.nap-cella.van:hover { background: var(--lap); }
+.nap-cella.van[aria-pressed="true"] { background: var(--petrol); color: var(--gomb-szoveg); box-shadow: 0 0 0 3px var(--korall-halvany); }
+.ures-cella { visibility: hidden; }
+/* apró szám a kiemelt nap sarkában: hány szabad időpont van aznap */
+.nap-cella .db, .jelmagyarazat .j-db {
+  display: inline-grid; place-items: center; min-width: 1.15em; height: 1.15em; padding: 0 .2em; border-radius: 999px;
+  background: var(--korall-szoveg); color: var(--gomb-szoveg); font: 800 min(.58rem, 2.9vw)/1 var(--sans);
+}
+/* értesítés-jelvényként a cella sarkán KÍVÜL: nagy betűnél sem takarja a nap számát */
+.nap-cella .db { position: absolute; top: -6px; right: -6px; z-index: 1; box-shadow: 0 0 0 2px var(--lap); }
+.jelmagyarazat { display: flex; gap: .4rem 1.2rem; flex-wrap: wrap; font-size: .82rem; color: var(--halvany); margin: .8rem 0 0; }
+.jelmagyarazat i { display: inline-block; width: 1rem; height: 1rem; border-radius: 4px; vertical-align: -.15em; margin-right: .4rem; }
+.jelmagyarazat .j-van { background: var(--turkiz-halvany); border: 2px solid var(--petrol); }
+.jelmagyarazat .j-nincs { border: 1px dashed var(--halvany); opacity: .6; }
+.idopont-panel h3 { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; font-size: 1.15rem; margin-bottom: .3rem; text-wrap: balance; }
+.panel-sugo { color: var(--halvany); font-size: .92rem; margin-bottom: .8rem; }
+@media (min-width: 1100px) {
+  .naptar-racs { grid-template-columns: 19.5rem minmax(0, 1fr); align-items: start; gap: 1.8rem; }
+  .idopont-panel { border-left: 1px solid var(--vonal); padding-left: 1.6rem; min-height: 100%; }
+}
+@media (max-width: 480px) {
+  .foglalo-kartya { padding: 1.1rem .8rem; }
+  .het-napjai, .naptar-napok { gap: .22rem; }
+}
 
 .nap { padding: 1.1rem 0; border-top: 1px solid var(--vonal); }
 .nap:first-child { border-top: 0; padding-top: 0; }

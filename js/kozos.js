@@ -7,7 +7,7 @@ const BEALLITAS = {
   kezelesPerc: 60,          // egy időpont hossza
   lemondasOra: 24,          // eddig mondhatja le a vendég maga
   minElotte: 120,           // ennyi perccel előtte már nem foglalható online
-  napokElore: 28,           // ennyi napra előre látja a vendég az időpontokat
+  napokElore: 90,           // ennyi napra előre látja a vendég az időpontokat (amit Dorina megnyit, az látszik)
   nyitasTol: '07:00',       // Dorina rácsa: legkorábbi kezdés
   nyitasIg: '20:00',        // Dorina rácsa: legkésőbbi BEFEJEZÉS
   racsPerc: 30,             // a rács lépésköze

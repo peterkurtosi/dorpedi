@@ -2,10 +2,13 @@
 'use strict';
 
 (function () {
-  const ELSO_NAPOK = 7;          // ennyi napot mutatunk elsőre (a "Későbbi időpontok" gomb a többit)
   let valasztott = null;         // { id, kezd }
   let utolsoFoglalas = null;
-  let mindetMutat = false;
+  let honap = null;              // a naptárban mutatott hónap 1. napja
+  let valasztottNap = null;      // 'ÉÉÉÉ-HH-NN'
+  let szabadNapok = new Map();   // nap -> [{ id, kezd }]
+  const HET_ROVID = ['H', 'K', 'Sze', 'Cs', 'P', 'Szo', 'V'];
+  const HET_TELJES = ['hétfő', 'kedd', 'szerda', 'csütörtök', 'péntek', 'szombat', 'vasárnap'];
 
   /* ---------- lépések ---------- */
   function lepes(n) {
@@ -23,42 +26,102 @@
     if (h) h.focus({ preventScroll: true });
   }
 
-  /* ---------- 1. időpont ---------- */
-  async function napokRajzol() {
-    const lista = await Adat.szabadIdopontok();
-    const napok = new Map();
-    for (const i of lista) {
-      const k = i.kezd.slice(0, 10);
-      if (!napok.has(k)) napok.set(k, []);
-      napok.get(k).push(i);
+  /* ---------- 1. időpont: havi naptár + az kiválasztott nap időpontjai ---------- */
+  const honapEleje = d => new Date(d.getFullYear(), d.getMonth(), 1);
+  const honapot = (d, n) => new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const elsoSzabadNapAHonapban = h => [...szabadNapok.keys()].find(k => k.slice(0, 7) === datumKulcs(h).slice(0, 7)) || null;
+
+  async function naptarRajzol(ujraTolt = true) {
+    if (ujraTolt) {
+      const lista = await Adat.szabadIdopontok();
+      szabadNapok = new Map();
+      for (const i of lista) {
+        const k = i.kezd.slice(0, 10);
+        if (!szabadNapok.has(k)) szabadNapok.set(k, []);
+        szabadNapok.get(k).push(i);
+      }
+      // elsőre (vagy ha a választott nap közben betelt) a legközelebbi szabad nap legyen kiválasztva
+      if (!valasztottNap || !szabadNapok.has(valasztottNap)) {
+        valasztottNap = (honap && elsoSzabadNapAHonapban(honap)) || [...szabadNapok.keys()][0] || null;
+        honap = honapEleje(valasztottNap ? kulcsbol(valasztottNap) : most());
+      }
     }
-    const doboz = $('#napok');
-    if (!napok.size) {
-      doboz.innerHTML = `<div class="ures"><b>Jelenleg nincs szabad időpont.</b><br>Dorina hamarosan újakat nyit${R.telefon ? `, vagy hívja: <a href="tel:${vedd(R.telefon.replace(/[^\d+]/g, ''))}">${vedd(R.telefon)}</a>` : ''}.</div>`;
-      $('#tobb-sor').hidden = true;
-      return;
+    const ma = most(), maK = datumKulcs(ma);
+    const elsoHonap = honapEleje(ma);
+    const utolsoKulcs = szabadNapok.size ? [...szabadNapok.keys()].pop() : maK;
+    const utolsoHonap = honapEleje(kulcsbol(utolsoKulcs));
+    if (!honap || honap < elsoHonap) honap = elsoHonap;
+    if (honap > utolsoHonap) honap = utolsoHonap < elsoHonap ? elsoHonap : utolsoHonap;
+
+    const ev = honap.getFullYear(), ho = honap.getMonth();
+    const napokSzama = new Date(ev, ho + 1, 0).getDate();
+    const eltolas = (new Date(ev, ho, 1).getDay() + 6) % 7;
+    let cellak = '';
+    for (let i = 0; i < eltolas; i++) cellak += '<span class="nap-cella ures-cella" aria-hidden="true"></span>';
+    for (let n = 1; n <= napokSzama; n++) {
+      const d = new Date(ev, ho, n), k = datumKulcs(d);
+      const db = szabadNapok.has(k) ? szabadNapok.get(k).length : 0;
+      const maJel = k === maK ? '<small>ma</small>' : '';
+      const leiras = `${HONAPOK[ho]} ${n}., ${NAPOK[d.getDay()]}`;
+      cellak += db
+        ? `<button type="button" class="nap-cella van" data-nap="${k}" aria-pressed="${k === valasztottNap}" aria-label="${vedd(leiras)}: ${db} szabad időpont">${n}${maJel}<span class="db" aria-hidden="true">${db}</span></button>`
+        : `<span class="nap-cella"><span aria-hidden="true">${n}${maJel}</span><span class="kepernyoolvaso">${vedd(leiras)}: nincs szabad időpont</span></span>`;
     }
-    const kulcsok = [...napok.keys()];
-    const mutatott = mindetMutat ? kulcsok : kulcsok.slice(0, ELSO_NAPOK);
-    doboz.innerHTML = mutatott.map(k => {
-      const d = kulcsbol(k), rel = relativNap(d);
-      return `<div class="nap">
-  <h3>${vedd(napNeve(d))}${rel ? ` <span class="cimke">${rel}</span>` : ''}</h3>
-  <div class="orak">${napok.get(k).map(i => `<button type="button" class="ora" data-id="${vedd(i.id)}" data-kezd="${vedd(i.kezd)}" aria-label="${vedd(napNeve(d) + ' ' + ora(i.kezd))}">${ora(i.kezd)}</button>`).join('')}</div>
+
+    let panel;
+    if (!szabadNapok.size) {
+      panel = `<div class="ures"><b>Jelenleg nincs szabad időpont.</b><br>Dorina hamarosan újakat nyit${R.telefon ? `, vagy hívja: <a href="tel:${vedd(R.telefon.replace(/[^\d+]/g, ''))}">${vedd(R.telefon)}</a>` : ''}.</div>`;
+    } else if (!valasztottNap || valasztottNap.slice(0, 7) !== datumKulcs(honap).slice(0, 7)) {
+      panel = `<div class="ures">Ebben a hónapban nincs szabad időpont. Lapozzon a nyilakkal.</div>`;
+    } else {
+      const d = kulcsbol(valasztottNap), rel = relativNap(d);
+      panel = `<h3 id="panel-cim" tabindex="-1">${vedd(napNeve(d))}${rel ? ` <span class="cimke">${rel}</span>` : ''}</h3>
+  <p class="panel-sugo">Szabad időpontok – koppintson arra, amelyik jó Önnek:</p>
+  <div class="orak">${szabadNapok.get(valasztottNap).map(i => `<button type="button" class="ora" data-id="${vedd(i.id)}" data-kezd="${vedd(i.kezd)}" aria-label="${vedd(napNeve(d) + ' ' + ora(i.kezd))}">${ora(i.kezd)}</button>`).join('')}</div>`;
+    }
+
+    $('#napok').innerHTML = `<div class="naptar-racs">
+  <div class="naptar">
+    <div class="naptar-fej">
+      <button type="button" data-honap="-1" aria-label="Előző hónap"${honap <= elsoHonap ? ' disabled' : ''}>◀</button>
+      <h3 aria-live="polite">${ev}. ${HONAPOK[ho]}</h3>
+      <button type="button" data-honap="1" aria-label="Következő hónap"${honap >= utolsoHonap ? ' disabled' : ''}>▶</button>
+    </div>
+    <div class="het-napjai" aria-hidden="true">${HET_ROVID.map((r, i) => `<span title="${HET_TELJES[i]}">${r}</span>`).join('')}</div>
+    <div class="naptar-napok">${cellak}</div>
+    <p class="jelmagyarazat"><span><i class="j-van"></i>van szabad időpont</span><span><i class="j-nincs"></i>nincs</span><span><b class="j-db">3</b> a kis szám: hány szabad időpont van aznap</span></p>
+  </div>
+  <div class="idopont-panel" id="idopont-panel" aria-live="polite">${panel}</div>
 </div>`;
-    }).join('');
-    $('#tobb-sor').hidden = mindetMutat || kulcsok.length <= ELSO_NAPOK;
   }
 
-  $('#napok').addEventListener('click', e => {
+  $('#napok').addEventListener('click', async e => {
+    const nap = e.target.closest('[data-nap]');
+    if (nap) {
+      valasztottNap = nap.dataset.nap;
+      await naptarRajzol(false);
+      // telefonon a panel a naptár alatt van: odagörgetünk, hogy lássa az időpontokat
+      const p = $('#idopont-panel');
+      p.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      const c = $('#panel-cim'); if (c) c.focus({ preventScroll: true });
+      return;
+    }
+    const lap = e.target.closest('[data-honap]');
+    if (lap && !lap.disabled) {
+      honap = honapot(honap, Number(lap.dataset.honap));
+      valasztottNap = elsoSzabadNapAHonapban(honap) || valasztottNap;
+      await naptarRajzol(false);
+      const ujLap = $(`[data-honap="${lap.dataset.honap}"]`);
+      (ujLap && !ujLap.disabled ? ujLap : $('.naptar-fej h3')).focus?.();
+      return;
+    }
     const b = e.target.closest('.ora');
     if (!b) return;
     valasztott = { id: b.dataset.id, kezd: b.dataset.kezd };
     $('#valasztott-ido').textContent = `${napNeve(kulcsbol(valasztott.kezd))} ${ora(valasztott.kezd)}–${vegIdo(valasztott.kezd)}`;
     lepes(2); fokusz('lepes2-cim');
   });
-  $('#tobb').addEventListener('click', () => { mindetMutat = true; napokRajzol(); });
-  $('#masik').addEventListener('click', () => { lepes(1); napokRajzol(); fokusz('lepes1-cim'); });
+  $('#masik').addEventListener('click', () => { lepes(1); naptarRajzol(); fokusz('lepes1-cim'); });
 
   /* ---------- 2. adatok ---------- */
   function mezoHiba(id, hibas) { $('#m-' + id).classList.toggle('hibas', hibas); $('#' + id).setAttribute('aria-invalid', String(hibas)); return hibas; }
@@ -98,7 +161,7 @@
         const szoveg = v.ok_kod === 'foglalt' ? 'Ezt az időpontot közben valaki más lefoglalta. Kérjük, válasszon másikat.'
           : v.ok_kod === 'kesoi' ? 'Erre az időpontra online már nem lehet foglalni. Kérjük, válasszon másikat.'
             : 'Ez az időpont már nem elérhető. Kérjük, válasszon másikat.';
-        lepes(1); await napokRajzol(); fokusz('lepes1-cim');
+        lepes(1); await naptarRajzol(); fokusz('lepes1-cim');
         uzenet(szoveg);
         return;
       }
@@ -120,7 +183,7 @@
   $('#uj-foglalas').addEventListener('click', () => {
     $('#lepes2').reset(); ['nev', 'tel', 'email', 'hozzajarul'].forEach(id => mezoHiba(id, false));
     $('#email-javaslat').hidden = true;
-    lepes(1); napokRajzol(); fokusz('lepes1-cim');
+    lepes(1); naptarRajzol(); fokusz('lepes1-cim');
   });
 
   /* ---------- lemondás a levél gombjáról: #lemondas=KÓD ---------- */
@@ -154,7 +217,7 @@
   $('#lemondas').addEventListener('click', e => {
     if (!e.target.closest('[data-vissza]')) return;
     history.replaceState(null, '', location.pathname + '#idopontok');
-    lepes(1); napokRajzol(); fokusz('lepes1-cim');
+    lepes(1); naptarRajzol(); fokusz('lepes1-cim');
   });
 
   function utvonal() {
@@ -170,11 +233,10 @@
 
   $('#alaphelyzet').addEventListener('click', async () => {
     await Adat.alaphelyzet();
-    mindetMutat = false;
-    if (!$('#lepes1').hidden) napokRajzol();
+    if (!$('#lepes1').hidden) naptarRajzol();
     uzenet('A bemutató alaphelyzetbe állt: friss minta-időpontok.');
   });
-  if (Adat.valtozasFigyelo) Adat.valtozasFigyelo(() => { if (!$('#lepes1').hidden) napokRajzol(); });
+  if (Adat.valtozasFigyelo) Adat.valtozasFigyelo(() => { if (!$('#lepes1').hidden) naptarRajzol(); });
 
   $$('[data-perc]').forEach(e => { e.textContent = BEALLITAS.kezelesPerc; });
   $$('[data-lemondas]').forEach(e => { e.textContent = BEALLITAS.lemondasOra; });
@@ -187,6 +249,6 @@
 
   betuInditas();
   lepes(1);
-  napokRajzol();
+  naptarRajzol();
   utvonal();
 })();
