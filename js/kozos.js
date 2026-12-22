@@ -12,12 +12,14 @@ const BEALLITAS = {
   nyitasIg: '20:00',        // Dorina rácsa: legkésőbbi BEFEJEZÉS
   racsPerc: 30,             // a rács lépésköze
   rendelo: {
-    nev: 'Dor Pedi – gyógyászati pedikűr',
+    nev: 'Dor Pedi – speciális lábápolás',
     cim: '3000 Hatvan, Hősmagyar u. 4/A',
     dorina: 'Rőczeyné Zólyomi Dorina',
-    titulus: 'speciális lábápoló',
+    titulus: 'lábápoló specialista mester',
     telefon: null,          // Dorina adja meg; null = sehol nem jelenik meg
-    email: 'dorina@example.com' // bemutató: kitalált cím
+    // Dorina értesítési címe (12-22-én megadta) SZÁNDÉKOSAN nincs itt: a nyilvános kódot bárki olvashatja
+    // (levélszemét). Az éles háttérrendszer (Apps Script) beállításában él; a bemutató csak feliratot mutat.
+    ertesitesCimzett: 'Dorina postafiókja'
   }
 };
 
@@ -190,7 +192,7 @@ const LEVEL = {
   },
   ertesitesDorinanak(f) {
     return {
-      kinek: R.email,
+      kinek: R.ertesitesCimzett,
       targy: `Új foglalás: ${rovidDatum(kulcsbol(f.kezd))} (${NAPOK[kulcsbol(f.kezd).getDay()]}) ${ora(f.kezd)} – ${f.nev}`,
       html: `<p>Szia Dorina!</p>
 <p>Új foglalásod érkezett:</p>
@@ -212,7 +214,7 @@ const LEVEL = {
   },
   vendegLemondta(f) {
     return {
-      kinek: R.email,
+      kinek: R.ertesitesCimzett,
       targy: `Lemondás: ${rovidDatum(kulcsbol(f.kezd))} ${ora(f.kezd)} – ${f.nev}`,
       html: `<p>Szia Dorina!</p><p><b>${vedd(f.nev)}</b> lemondta ezt az időpontot: <b>${vedd(nagy(teljesIdopont(f.kezd)))}</b>.</p>
 <p>Az időpont újra szabad, a vendégek ismét foglalhatják.</p>`

@@ -13,7 +13,7 @@
 .het-lab { margin: 1.4rem 0 2.4rem; }
 
 .napkartya { background: var(--lap); border: 1px solid var(--vonal); border-radius: var(--kerek); padding: 1rem 1.2rem 1.2rem; margin-bottom: 1rem; box-shadow: var(--arnyek); }
-.napkartya.ma-nap { border: 2px solid var(--korall); }
+.napkartya.ma-nap { border: 2px solid var(--kek-kozep); }
 .napkartya h3 { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; margin-bottom: .6rem; }
 .napkartya.mult { box-shadow: none; background: transparent; padding: .6rem 1.2rem; }
 .napkartya.mult h3 { color: var(--halvany); font-size: 1rem; margin: 0; }
@@ -22,32 +22,32 @@
 .sorok { list-style: none; margin: 0 0 .8rem; padding: 0; }
 .sor { display: flex; align-items: center; gap: .6rem .9rem; flex-wrap: wrap; padding: .6rem 0; border-top: 1px solid var(--vonal); }
 .sor:first-child { border-top: 0; }
-.sor .ido { font: 700 1.2rem var(--sans); font-variant-numeric: tabular-nums; min-width: 3.6rem; color: var(--petrol); }
+.sor .ido { font: 700 1.2rem var(--sans); font-variant-numeric: tabular-nums; min-width: 3.6rem; color: var(--kek); }
 .sor .ki { flex: 1 1 9rem; }
 .sor.foglalt .ki b { display: block; }
 .sor .allapot { display: block; font-size: .82rem; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; }
-.sor.foglalt .allapot { color: var(--korall-szoveg); }
-.sor.szabad .allapot { color: var(--turkiz-szoveg); }
+.sor.foglalt .allapot { color: var(--meleg-szoveg); }
+.sor.szabad .allapot { color: var(--kek-szoveg); }
 .sor.elmult { opacity: .55; }
 .sor .gombok { display: flex; gap: .5rem; flex-wrap: wrap; }
 
-.racs { margin-top: .6rem; padding: 1rem; border-radius: 14px; background: var(--turkiz-halvany); border: 1px solid var(--vonal); }
+.racs { margin-top: .6rem; padding: 1rem; border-radius: 14px; background: var(--kek-halvany); border: 1px solid var(--vonal); }
 .racs p { margin: 0 0 .8rem; font-size: .92rem; }
 .csipek { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(5.6rem, 100%), 1fr)); gap: .5rem; margin-bottom: 1rem; }
 .csip {
-  min-height: 3.3rem; border-radius: 12px; border: 2px solid var(--petrol); background: var(--lap); color: var(--petrol);
+  min-height: 3.3rem; border-radius: 12px; border: 2px solid var(--kek); background: var(--lap); color: var(--kek);
   font: 700 1.05rem var(--sans); font-variant-numeric: tabular-nums; cursor: pointer; display: flex; flex-direction: column;
   align-items: center; justify-content: center; line-height: 1.1; padding: .3rem;
 }
 .csip small { font-size: .66rem; font-weight: 600; letter-spacing: .03em; }
-.csip[aria-pressed="true"] { background: var(--petrol); color: var(--gomb-szoveg); }
+.csip[aria-pressed="true"] { background: var(--kek); color: var(--gomb-szoveg); }
 .csip[aria-pressed="true"]::before { content: "✓ "; }
 .csip:disabled { border-style: dashed; border-color: var(--vonal); color: var(--halvany); background: transparent; cursor: default; }
-.csip.foglalt-csip:disabled { border-style: solid; border-color: var(--korall-szoveg); color: var(--korall-szoveg); }
+.csip.foglalt-csip:disabled { border-style: solid; border-color: var(--meleg-szoveg); color: var(--meleg-szoveg); }
 
 .mai-sor { display: flex; align-items: center; gap: .9rem; flex-wrap: wrap; padding: .55rem 0; border-top: 1px solid var(--vonal); }
 .mai-sor:first-child { border-top: 0; }
-.mai-sor .ido { font: 700 1.25rem var(--sans); color: var(--petrol); min-width: 3.6rem; font-variant-numeric: tabular-nums; }
+.mai-sor .ido { font: 700 1.25rem var(--sans); color: var(--kek); min-width: 3.6rem; font-variant-numeric: tabular-nums; }
 .mai-sor .ki { flex: 1 1 8rem; font-weight: 600; }
 .mai-sor.elmult { opacity: .55; }
 
