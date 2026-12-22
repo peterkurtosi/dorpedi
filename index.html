@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dor Pedi – gyógyászati pedikűr, Hatvan · időpontfoglalás</title>
+<meta name="description" content="Gyógyászati pedikűr Hatvanban. Foglaljon időpontot néhány koppintással.">
+<meta name="theme-color" content="#0E4650">
+<link rel="icon" href="kepek/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stilus.css">
+</head>
+<body>
+<a class="atugro" href="#idopontok">Ugrás az időpontfoglaláshoz</a>
+
+<header class="fejlec">
+  <div class="belso">
+    <a class="marka" href="#teteje" aria-label="Dor Pedi – gyógyászati pedikűr, kezdőlap">
+      <img src="kepek/logo.svg" alt="" width="48" height="48">
+      <span class="marka-nev"><b>DOR PEDI</b><small>GYÓGYÁSZATI PEDIKŰR</small></span>
+      <span class="marka-alcim">Hatvan</span>
+    </a>
+    <div class="betu" role="group" aria-label="Betűméret">
+      <span aria-hidden="true">Betűméret</span>
+      <button type="button" id="betu-kisebb" aria-label="Kisebb betű">A−</button>
+      <button type="button" id="betu-alap" aria-label="Alap betűméret">A</button>
+      <button type="button" id="betu-nagyobb" aria-label="Nagyobb betű">A+</button>
+    </div>
+  </div>
+</header>
+
+<div class="szalag" id="szalag" role="note">
+  <div class="belso">
+    <b>BEMUTATÓ</b>
+    <span class="tolto">A foglalások csak ezen az eszközön maradnak, levél nem megy ki. A nevek és címek kitaláltak.</span>
+    <a href="dorina.html">Dorina lapja →</a>
+    <button type="button" id="alaphelyzet">Alaphelyzet</button>
+  </div>
+</div>
+
+<main id="teteje">
+  <section class="nyito">
+    <div class="belso">
+      <div>
+        <p class="felcim">Gyógyászati pedikűr · Hatvan</p>
+        <h1>Egészséges láb, nyugodt léptek.</h1>
+        <p class="lead">Szakszerű, kíméletes lábápolás cukorbetegeknek és mindenkinek, akinek a lába gondoskodást kér: benőtt köröm, bőrkeményedés, tyúkszem, gombás köröm.</p>
+        <div class="gombsor">
+          <a class="gomb fo" href="#idopontok">Szabad időpontok</a>
+          <a class="gomb" href="#szolgaltatasok">Kezelések</a>
+        </div>
+      </div>
+      <figure class="foto">
+        <span class="pont" aria-hidden="true"></span>
+        <img src="kepek/dorina-munka-kozben.jpg" width="636" height="587" alt="Rőczeyné Zólyomi Dorina kezelés közben a rendelőben">
+        <figcaption>Rőczeyné Zólyomi Dorina, speciális lábápoló</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section class="szakasz tonus" id="idopontok" aria-labelledby="foglalo-cim">
+    <div class="belso">
+      <div class="szakasz-fej">
+        <h2 id="foglalo-cim">Időpontfoglalás</h2>
+        <p>Egy kezelés kb. <span data-perc>60</span> perc. A foglalás után e-mailben visszaigazolást küldünk, és előtte nap emlékeztetőt is.</p>
+      </div>
+
+      <div class="foglalo-racs">
+      <div class="kartya foglalo-kartya">
+        <ol class="lepesek" aria-label="A foglalás lépései">
+          <li data-lepes="1" aria-current="step"><b><span>1</span></b>Időpont</li>
+          <li data-lepes="2"><b><span>2</span></b>Adatok</li>
+          <li data-lepes="3"><b><span>3</span></b>Kész</li>
+        </ol>
+
+        <!-- 1. lépés: időpont -->
+        <div id="lepes1">
+          <h3 class="kepernyoolvaso" tabindex="-1" id="lepes1-cim">Válasszon időpontot</h3>
+          <div id="napok" aria-live="polite"><p>Időpontok betöltése…</p></div>
+          <p id="tobb-sor" hidden><button type="button" class="gomb" id="tobb">Későbbi időpontok</button></p>
+        </div>
+
+        <!-- 2. lépés: adatok -->
+        <form id="lepes2" hidden novalidate>
+          <h3 tabindex="-1" id="lepes2-cim">Adja meg az adatait</h3>
+          <div class="valasztott">
+            <div><span>A választott időpont</span><strong id="valasztott-ido"></strong></div>
+            <button type="button" class="link-gomb" id="masik">Másik időpontot választok</button>
+          </div>
+          <div class="mezo" id="m-nev">
+            <label for="nev">Teljes név</label>
+            <input type="text" id="nev" name="nev" autocomplete="name" required aria-describedby="nev-hiba">
+            <span class="hiba" id="nev-hiba">Kérjük, írja be a nevét.</span>
+          </div>
+          <div class="mezo" id="m-tel">
+            <label for="tel">Telefonszám</label>
+            <input type="tel" id="tel" name="tel" autocomplete="tel" inputmode="tel" required aria-describedby="tel-sugo tel-hiba" placeholder="pl. 06 30 123 4567">
+            <span class="sugo" id="tel-sugo">Ha valami közbejön, ezen keressük.</span>
+            <span class="hiba" id="tel-hiba">Kérjük, adjon meg egy telefonszámot (legalább 9 számjegy).</span>
+          </div>
+          <div class="mezo" id="m-email">
+            <label for="email">E-mail-cím</label>
+            <input type="email" id="email" name="email" autocomplete="email" inputmode="email" required aria-describedby="email-sugo email-hiba" placeholder="pl. nev@gmail.com">
+            <span class="sugo" id="email-sugo">Ide küldjük a visszaigazolást és az emlékeztetőt.</span>
+            <span class="hiba" id="email-hiba">Kérjük, ellenőrizze az e-mail-címet (pl. nev@gmail.com).</span>
+            <p class="javaslat" id="email-javaslat" hidden></p>
+          </div>
+          <div class="mezo" id="m-hozzajarul">
+            <label class="pipa"><input type="checkbox" id="hozzajarul" aria-describedby="hozzajarul-hiba">
+              <span>Elolvastam az <button type="button" class="link-gomb" data-nyit="adatvedelem">adatkezelési tájékoztatót</button>, és hozzájárulok, hogy a foglaláshoz megadott adataimat kezeljék.</span></label>
+            <span class="hiba" id="hozzajarul-hiba">A foglaláshoz kérjük, jelölje be.</span>
+          </div>
+          <input class="mezes" type="text" name="weboldal" id="weboldal" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="urlap-lab">
+            <button type="submit" class="gomb fo" id="foglal-gomb">Lefoglalom az időpontot</button>
+          </div>
+        </form>
+
+        <!-- 3. lépés: kész -->
+        <div id="lepes3" hidden>
+          <div class="kesz-fej">
+            <div class="pipa-kor" aria-hidden="true">✓</div>
+            <div>
+              <h3 tabindex="-1" id="lepes3-cim">Lefoglalta! Szeretettel várjuk.</h3>
+              <p class="nagy-ido" id="kesz-ido"></p>
+            </div>
+          </div>
+          <p>Visszaigazolást küldtünk ide: <b id="kesz-email"></b>. Ha nem találja, nézze meg a Spam (levélszemét) mappát is.</p>
+          <p>Ha mégsem tud jönni, a levélben lévő gombbal lemondhatja, legkésőbb <span data-lemondas>24</span> órával előtte.</p>
+          <div class="gombsor" style="display:flex;gap:.8rem;flex-wrap:wrap">
+            <button type="button" class="gomb fo" id="naptarba">Beteszem a naptáramba</button>
+            <button type="button" class="gomb" id="uj-foglalas">Új foglalás</button>
+          </div>
+          <details class="levelek" id="levelek" open>
+            <summary>Bemutató: ezeket a leveleket küldené a rendszer</summary>
+            <div id="levelek-tartalom"></div>
+          </details>
+        </div>
+
+        <!-- lemondás (a levél gombjáról) -->
+        <div id="lemondas" hidden>
+          <h3 tabindex="-1" id="lemondas-cim">Időpont lemondása</h3>
+          <div id="lemondas-tartalom"></div>
+        </div>
+      </div>
+
+      <!-- asztali gépen a foglaló mellett: kísérő sáv (telefonon ezek lejjebb szerepelnek) -->
+      <aside class="foglalo-oldal" aria-label="Tudnivalók a foglalásról">
+        <div class="oldal-doboz">
+          <h3>Így működik</h3>
+          <ol class="hogyan">
+            <li><b>1</b><span>Válasszon egy szabad időpontot.</span></li>
+            <li><b>2</b><span>Adja meg a nevét, telefonszámát és e-mail-címét.</span></li>
+            <li><b>3</b><span>E-mailben visszaigazolást kap, előtte nap emlékeztetőt.</span></li>
+          </ol>
+        </div>
+        <div class="oldal-doboz">
+          <h3>A rendelő</h3>
+          <p><b>Dor Pedi – gyógyászati pedikűr</b><br>3000 Hatvan, Hősmagyar u. 4/A</p>
+          <a class="link-gomb" href="#elerhetoseg">Térkép és elérhetőség</a>
+        </div>
+        <div class="oldal-doboz halk">
+          <h3>Lemondás</h3>
+          <p>Ha mégsem tud jönni, a visszaigazoló levél gombjával lemondhatja, legkésőbb <span data-lemondas>24</span> órával előtte.</p>
+        </div>
+      </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="szakasz" id="szolgaltatasok" aria-labelledby="szolg-cim">
+    <div class="belso">
+      <div class="szakasz-fej">
+        <h2 id="szolg-cim">Kezelések <span class="minta-cimke">minta</span></h2>
+        <p>Minden kezelés előtt átnézzük a láb állapotát, és megbeszéljük, mire van szükség. Az árakat és a pontos listát Dorina adja meg.</p>
+      </div>
+      <div class="racs3">
+        <article class="szolg">
+          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 21c-2.5 0-3.5-2.2-3-5 .4-2.3 1.6-3.4 1.5-6-.1-2.4.6-5 2.8-5 2.1 0 2.9 2.3 2.7 4.6-.2 2.6-1.6 3.5-1.2 6.4.3 2.6-.3 5-2.8 5z"/><circle cx="15" cy="5" r="1.2"/><circle cx="17.4" cy="7.2" r="1"/><circle cx="18.6" cy="10" r=".9"/></svg></div>
+          <h3>Gyógypedikűr</h3>
+          <p>Alapos, kíméletes lábápolás: köröm, bőr, bőrkeményedés.</p>
+        </article>
+        <article class="szolg">
+          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3s6 6.6 6 11a6 6 0 0 1-12 0c0-4.4 6-11 6-11z"/></svg></div>
+          <h3>Cukorbeteg láb ápolása</h3>
+          <p>Szakszerű ellenőrzés és ápolás, a szövődmények megelőzésére.</p>
+        </article>
+        <article class="szolg">
+          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 21V10a5 5 0 0 1 10 0v11"/><path d="M9.5 9.5a2.5 2.5 0 0 1 5 0"/></svg></div>
+          <h3>Benőtt köröm kezelése</h3>
+          <p>Fájdalomcsökkentés, és a köröm helyes növésének segítése.</p>
+        </article>
+        <article class="szolg">
+          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Tyúkszem, bőrkeményedés</h3>
+          <p>Eltávolítás, és tanács, hogy ne jöjjön vissza.</p>
+        </article>
+        <article class="szolg">
+          <div class="ikon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <h3>Gombás köröm</h3>
+          <p>Kezelés, és otthoni teendők a gyógyulásért.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="szakasz tonus" id="rolam" aria-labelledby="rolam-cim">
+    <div class="belso ket-has">
+      <div>
+        <h2 id="rolam-cim">Bemutatkozás</h2>
+        <blockquote class="idezet">A pedikűr számomra nem szépségipari szolgáltatás, hanem egészségmegőrzés: a vendégben az embert látom, nem csak a lábát.</blockquote>
+        <p class="idezet-ki">— Rőczeyné Zólyomi Dorina, speciális lábápoló</p>
+      </div>
+      <div class="tenyek">
+        <div class="teny"><b>7 éve</b><span>működik a Dor Pedi Hatvanban</span></div>
+        <div class="teny"><b>~30</b><span>elsajátított kezelési technika</span></div>
+        <div class="teny"><b>Megelőzés</b><span>a munkám legfontosabb része a korai felismerés</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="szakasz" id="tudnivalok" aria-labelledby="tudni-cim">
+    <div class="belso ket-has">
+      <div>
+        <h2 id="tudni-cim">Jó tudni <span class="minta-cimke">minta</span></h2>
+        <ul class="lista">
+          <li>Lemondás: legkésőbb <span data-lemondas>24</span> órával előtte, a visszaigazoló levél gombjával.</li>
+          <li>Első alkalommal érkezzen 5 perccel korábban.</li>
+          <li>Kényelmes, könnyen levehető lábbelit hozzon.</li>
+        </ul>
+      </div>
+      <div id="elerhetoseg">
+        <h2>Elérhetőség</h2>
+        <p><b>Dor Pedi – gyógyászati pedikűr</b><br><span id="cim">3000 Hatvan, Hősmagyar u. 4/A</span></p>
+        <p id="telefon-sor" hidden>Telefon: <a id="telefon" href="#"></a></p>
+        <p><a class="gomb" id="terkep" href="https://www.google.com/maps/search/?api=1&amp;query=Hatvan%2C%20H%C5%91smagyar%20u.%204%2FA" rel="noopener" target="_blank">Megnézem a térképen</a></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="lablec">
+  <div class="belso">
+    <span>© Dor Pedi – gyógyászati pedikűr · Hatvan</span>
+    <button type="button" class="link-gomb" data-nyit="adatvedelem">Adatkezelési tájékoztató</button>
+  </div>
+</footer>
+
+<dialog id="adatvedelem" aria-labelledby="adatvedelem-cim">
+  <div class="parbeszed">
+    <h2 id="adatvedelem-cim">Adatkezelési tájékoztató <span class="minta-cimke">vázlat</span></h2>
+    <p>Ez a bemutató vázlata; a végleges szöveget Dorina hagyja jóvá.</p>
+    <dl class="adatsor">
+      <dt>Adatkezelő</dt><dd>Rőczeyné Zólyomi Dorina, Dor Pedi – gyógyászati pedikűr, Hatvan</dd>
+      <dt>Milyen adatok</dt><dd>Név, telefonszám, e-mail-cím, a lefoglalt időpont</dd>
+      <dt>Mire</dt><dd>Az időpont lefoglalása, visszaigazolása, emlékeztető és lemondás</dd>
+      <dt>Meddig</dt><dd>Az időpont után legfeljebb … napig (Dorina dönti el)</dd>
+      <dt>Egészségügyi adat</dt><dd>A foglaláskor nem kérünk ilyet.</dd>
+    </dl>
+    <div class="gombsor"><button type="button" class="gomb fo" data-zar>Bezárom</button></div>
+  </div>
+</dialog>
+
+<div class="uzenet" id="uzenet" role="status" aria-live="polite" hidden></div>
+
+<script src="js/kozos.js"></script>
+<script src="js/adat-bemutato.js"></script>
+<script src="js/vendeg.js"></script>
+</body>
+</html>

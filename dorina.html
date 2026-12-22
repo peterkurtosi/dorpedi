@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Dorina lapja – Dor Pedi</title>
+<meta name="theme-color" content="#0E4650">
+<link rel="icon" href="kepek/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="stilus.css">
+<link rel="stylesheet" href="dorina.css">
+</head>
+<body>
+<a class="atugro" href="#het">Ugrás a hétre</a>
+
+<header class="fejlec">
+  <div class="belso">
+    <span class="marka">
+      <img src="kepek/logo.svg" alt="" width="48" height="48">
+      <span class="marka-nev"><b>DOR PEDI</b><small>GYÓGYÁSZATI PEDIKŰR</small></span>
+      <span class="marka-alcim">Dorina lapja</span>
+    </span>
+    <div class="betu" role="group" aria-label="Betűméret">
+      <span aria-hidden="true">Betűméret</span>
+      <button type="button" id="betu-kisebb" aria-label="Kisebb betű">A−</button>
+      <button type="button" id="betu-alap" aria-label="Alap betűméret">A</button>
+      <button type="button" id="betu-nagyobb" aria-label="Nagyobb betű">A+</button>
+    </div>
+  </div>
+</header>
+
+<div class="szalag" id="szalag" role="note">
+  <div class="belso">
+    <b>BEMUTATÓ</b>
+    <span class="tolto">Ez Dorina lapja. Ami itt változik, a vendégoldalon azonnal látszik (ugyanezen az eszközön).</span>
+    <a href="index.html">← Vendégoldal</a>
+    <button type="button" id="alaphelyzet">Alaphelyzet</button>
+  </div>
+</div>
+
+<main class="keskeny dorina">
+  <section class="koszonto" aria-labelledby="koszonto-cim">
+    <h1 id="koszonto-cim">Szia Dorina! 👋</h1>
+    <p class="mai-datum" id="mai-datum"></p>
+    <div class="kartya mai">
+      <h2>Mai vendégeid</h2>
+      <div id="mai-lista"></div>
+    </div>
+  </section>
+
+  <section id="het" class="het" aria-labelledby="het-cim">
+    <div class="hetvalto">
+      <button type="button" class="gomb" id="elozo-het" aria-label="Előző hét">◀ Előző</button>
+      <h2 id="het-cim" tabindex="-1"></h2>
+      <button type="button" class="gomb" id="kovetkezo-het" aria-label="Következő hét">Következő ▶</button>
+    </div>
+    <p class="het-sugo">Koppints a „<b>+ Időpontot nyitok</b>” gombra, és jelöld be az órákat. Amit bejelöltél, azt a vendégek azonnal látják.</p>
+    <div id="napok"></div>
+    <div class="het-lab">
+      <button type="button" class="gomb szeles" id="het-masol">Ezt a hetet a jövő hétre is megnyitom</button>
+    </div>
+  </section>
+
+  <section class="kartya levelnaplo" id="levelnaplo" aria-labelledby="levelek-cim">
+    <h2 id="levelek-cim">Elküldött levelek <span class="minta-cimke">bemutató</span></h2>
+    <p class="het-sugo">Élesben ezek valóban kimennek. Itt csak megmutatjuk, mit küldene a rendszer.</p>
+    <div id="levelek"></div>
+  </section>
+</main>
+
+<dialog id="reszletek" aria-labelledby="reszletek-cim">
+  <div class="parbeszed" id="reszletek-tartalom"></div>
+</dialog>
+
+<dialog id="masol-dlg" aria-labelledby="masol-cim">
+  <div class="parbeszed" id="masol-tartalom"></div>
+</dialog>
+
+<div class="uzenet" id="uzenet" role="status" aria-live="polite" hidden></div>
+
+<script src="js/kozos.js"></script>
+<script src="js/adat-bemutato.js"></script>
+<script src="js/dorina.js"></script>
+</body>
+</html>
